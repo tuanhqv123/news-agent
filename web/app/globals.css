@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light editorial theme — default (Perplexity-style warm paper) */
+    --bg: 38 33% 95%; /* #f6f2ec */
+    --card: 45 43% 98%; /* #fcfbf8 */
+    --border: 37 22% 80%; /* #d7d0c5 */
+    --hover: 36 32% 92%; /* #f2ede6 */
+    --fg: 30 17% 11%; /* #1f1b17 */
+    --muted: 35 11% 38%; /* #6b6358 */
+    --accent: 187 73% 46%; /* #1FB8CD turquoise */
+    --accent-dim: 187 50% 38%;
+  }
+
+  .dark {
+    /* Dark editorial theme — confirmed palette */
+    --bg: 40 6% 9%; /* #171615 warm espresso-black */
+    --card: 36 6% 13%; /* #23211f */
+    --border: 32 12% 26%; /* #4a433b */
+    --hover: 30 6% 16%; /* #2b2825 */
+    --fg: 40 33% 94%; /* #f5f2ed */
+    --muted: 36 8% 64%; /* #a8a29a */
+    --accent: 187 73% 46%; /* #1FB8CD turquoise */
+    --accent-dim: 187 50% 30%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--bg));
+    color: hsl(var(--fg));
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent) / 0.3);
+    color: hsl(var(--fg));
+  }
+}
+
+@layer components {
+  /* warm grain/texture overlay for atmosphere */
+  .grain-bg {
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -10%,
+        hsl(var(--accent) / 0.06),
+        transparent 70%
+      );
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--hover)) 25%,
+      hsl(var(--border) / 0.4) 37%,
+      hsl(var(--hover)) 63%
+    );
+    background-size: 1000px 100%;
+  }
+
+  /* Reading column prose for synthesized body */
+  .prose-news {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: hsl(var(--fg) / 0.92);
+  }
+  .prose-news p {
+    margin-bottom: 1.25rem;
+  }
+  .prose-news h2 {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 2.25rem 0 0.9rem;
+    color: hsl(var(--fg));
+    letter-spacing: -0.01em;
+  }
+  .prose-news h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin: 1.75rem 0 0.7rem;
+    color: hsl(var(--fg));
+  }
+  .prose-news ul,
+  .prose-news ol {
+    margin: 0 0 1.25rem 1.25rem;
+    list-style: disc;
+  }
+  .prose-news ol {
+    list-style: decimal;
+  }
+  .prose-news li {
+    margin-bottom: 0.4rem;
+  }
+  .prose-news strong {
+    color: hsl(var(--fg));
+    font-weight: 650;
+  }
+  .prose-news a {
+    color: hsl(var(--accent));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-news blockquote {
+    border-left: 3px solid hsl(var(--accent) / 0.5);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    color: hsl(var(--muted));
+    font-style: italic;
+  }
+}
+
+/* thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hidden-scrollbar utility for horizontal strips (category filter, chat). */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

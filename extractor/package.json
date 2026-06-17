@@ -1,0 +1,19 @@
+{
+  "name": "news-agent-extractor",
+  "version": "1.0.0",
+  "description": "Content extractor sidecar wrapping Defuddle: turns a news URL into clean markdown + metadata + media list.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "dependencies": {
+    "defuddle": "^0.6.6",
+    "fastify": "^5.2.1",
+    "linkedom": "^0.18.9"
+  }
+}

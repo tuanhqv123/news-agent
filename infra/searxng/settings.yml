@@ -1,0 +1,24 @@
+# SearXNG config for news-agent (local metasearch, JSON API enabled).
+use_default_settings: true
+
+general:
+  instance_name: "news-agent search"
+  debug: false
+
+server:
+  # Override via SEARXNG_SECRET env if you like.
+  secret_key: "news-agent-searxng-secret-change-me-0192837465"
+  limiter: false          # internal use only — allow programmatic JSON queries
+  image_proxy: true
+  method: "GET"
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "en"
+  formats:
+    - html
+    - json               # REQUIRED for the pipeline's JSON API calls
+
+ui:
+  static_use_hash: true
